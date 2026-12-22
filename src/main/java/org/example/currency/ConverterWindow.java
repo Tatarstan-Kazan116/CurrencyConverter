@@ -166,7 +166,11 @@ public class ConverterWindow extends JFrame {
                             throws Exception {
 
                         if (from.equals(to)) {
-                            return new CurrencyService.ExchangeRate(1.0, "Без конвертации");
+                            return new CurrencyService.ExchangeRate(
+                                    1.0,
+                                    "Без конвертации",
+                                    false
+                            );
                         }
 
                         return currencyService.getRate(from, to);
@@ -187,12 +191,17 @@ public class ConverterWindow extends JFrame {
                                     format.format(result) + " " + to
                             );
 
+                            String status = exchangeRate.fromCache()
+                                    ? "ОФЛАЙН: сохранённый курс"
+                                    : "ОНЛАЙН: актуальный курс";
+
                             rateLabel.setText(
                                     "1 " + from + " = "
                                             + exchangeRate.rate()
                                             + " " + to
                                             + " | Дата курса: "
                                             + exchangeRate.date()
+                                            + " | " + status
                             );
 
                         } catch (Exception e) {
